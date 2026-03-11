@@ -1,359 +1,66 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
 
-<link rel="icon" href="images/Lambang_Kabupaten_Bulukumba.png">
-
-<title>BU-GIS | Bulukumba Geographic Information System</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-
-<style>
-
-:root{
---blue:#1976a8;
---dark:#0b3550;
---muted:#6b7b86;
-}
-
-*{
-box-sizing:border-box;
-font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
-}
-
-body{
-margin:0;
-background:#f6f9fb;
-color:#072033;
-}
-
-/* HEADER */
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:18px 28px;
-background:#fff;
-}
-
-.brand{
-display:flex;
-gap:12px;
-align-items:center;
-}
-
-.logo{
-width:64px;
-height:64px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#e6f2fb;
-border-radius:6px;
-}
-
-.site-title{
-font-weight:800;
-font-size:20px;
-}
-
-.site-sub{
-font-size:12px;
-color:var(--muted);
-}
-
-/* HERO */
-
-.hero{
-background:
-linear-gradient(90deg,rgba(25,118,168,.95),rgba(25,118,168,.75)),
-url("images/gedung_pinisi.jpg") center/cover no-repeat;
-
-color:#fff;
-padding:48px 40px;
-border-bottom-left-radius:18px;
-border-bottom-right-radius:18px;
-}
-
-.hero-inner{
-max-width:1150px;
-margin:auto;
-display:grid;
-grid-template-columns:1fr 420px;
-gap:24px;
-align-items:center;
-}
-
-.hero h1{
-font-size:44px;
-margin:0;
-font-weight:800;
-}
-
-.hero p{
-opacity:.95;
-max-width:720px;
-}
-
-/* SECTION */
-
-.section{
-max-width:1150px;
-margin:40px auto;
-padding:0 12px;
-}
-
-/* MAIN CARDS */
-
-.cards{
-max-width:1150px;
-margin:28px auto;
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
-padding:0 12px;
-align-items:stretch;
-}
-
-.card{
-background:#1976a8;
-color:#fff;
-padding:22px;
-border-radius:18px;
-box-shadow:0 6px 18px rgba(7,32,51,0.06);
-
-display:flex;
-flex-direction:column;
-
-height:100%;
-}
-
-.card:hover{
-background:#0b374f;
-transform:translateY(-5px);
-box-shadow:0 8px 16px rgba(0,0,0,.3);
-}
-
-.card .icon{
-width:64px;
-height:64px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:rgba(255,255,255,.08);
-border-radius:12px;
-margin-bottom:12px;
-}
-
-.card h3{
-margin:0 0 10px;
-font-size:18px;
-}
-
-.card p{
-margin:0;
-opacity:.95;
-}
-
-/* TEMATIK */
-
-.tematik{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:24px;
-}
-
-.tematik-card{
-background:#fff;
-padding:24px;
-border-radius:16px;
-box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
-
-.tematik-card h3{
-margin:0 0 14px;
-color:var(--blue);
-}
-
-.tematik-card a{
-display:block;
-padding:10px 0;
-border-bottom:1px solid #eee;
-color:#333;
-text-decoration:none;
-transition:.2s;
-}
-
-.tematik-card a:hover{
-color:var(--blue);
-padding-left:6px;
-}
-
-/* FOOTER */
-
-footer{
-background:var(--blue);
-color:#fff;
-padding:18px 28px;
-max-width:1150px;
-margin:28px auto;
-border-radius:12px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.contact small{
-display:block;
-}
-
-/* RESPONSIVE */
-
-@media (max-width:900px){
-
-.cards{
-grid-template-columns:repeat(2,1fr);
-}
-
-.tematik{
-grid-template-columns:1fr;
-}
-
-.hero-inner{
-grid-template-columns:1fr;
-}
-
-}
-
-@media (max-width:600px){
-
-.cards{
-grid-template-columns:1fr;
-}
-
-}
-
-</style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      <div class="logo"><img src="images/Lambang_Kabupaten_Bulukumba.png" style="height: 64px;" oncontextmenu="return false;"></div>
-      <div>
-        <div class="site-title">Badan Perencanaan Pembangunan<br>Riset dan Inovasi Daerah</div>
-        <div class="site-sub">Kabupaten Bulukumba</div>
-      </div>
-    </div>
-    <div style="text-align:right">
-      <div style="font-weight:700"><a href="https://bappelitbangda.bulukumbakab.go.id/" style="color: black; text-decoration: none;">bappelitbangda.bulukumbakab.go.id</a></div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <h1>BU-GIS<br><h2>Bulukumba <i>Geographic Information System</i></h2></h1>
-        <p>
-          BU-GIS merupakan sistem informasi geografis berbasis web yang menampilkan data spasial dan informasi pembangunan Kabupaten Bulukumba secara interaktif. Platform ini membantu proses perencanaan melalui identifikasi ketimpangan wilayah, penentuan prioritas pembangunan, serta penyusunan rekomendasi kebijakan yang lebih akurat dan terukur guna meningkatkan kualitas perencanaan pembangunan daerah.
-        </p>
-      </div>
-      <div style="text-align:right;opacity:0.95">
-        <img src="images/BUPATI_DAN_WAKIL_BUPATI.png" oncontextmenu="return false;" style="max-width:100%;border-radius:12px;box-shadow:0 8px 24px rgba(3,19,32,0.3);max-height:280px;object-fit:cover">
-      </div>
-    </div>
-  </section>
-<section id="data" class="section">
-
-  <div class="cards">
-  <a href="batas_administrasi/index.html" style="text-decoration: none;">
-    <div class="card">
-      <div class="icon"><img src="images/batas_administrasi.png" oncontextmenu="return false;" style="width: 64px;"></div>
-      <h3>Peta Batas Administrasi</h3>
-      <p>Peta ini menampilkan batas wilayah administrasi Kabupaten Bulukumba hingga tingkat kecamatan dan desa/kelurahan. Informasi ini menjadi dasar dalam perencanaan kewilayahan, pengelolaan data sektoral, serta penentuan lokasi program pembangunan.</p>
-    </div>
-  </a>
-  <a href="psu/index.html" style="text-decoration: none;">
-    <div class="card">
-      <div class="icon"><img src="images/psu.png" oncontextmenu="return false;" style="height: 64px;"></div>
-      <h3>Peta Prasarana, Sarana dan Utilitas</h3>
-      <p>Peta ini menampilkan sebaran fasilitas utama Kabupaten Bulukumba, mulai dari pemerintahan, pendidikan, kesehatan, perdagangan, hingga infrastruktur transportasi dan pariwisata. Informasi ini diharapkan menjadi dasar perencanaan pembangunan, analisis pelayanan publik, dan peningkatan kualitas hidup masyarakat.</p>
-    </div>
-  </a>
-  <a href="realisasi_infrastruktur/index.html" style="text-decoration: none;">
-    <div class="card">
-      <div class="icon"><img src="images/realisasi.png" oncontextmenu="return false;" style="height: 64px;"></div>
-      <h3>Peta Realisasi Infrastruktur Tahun 2021-2025</h3>
-      <p>Peta ini menyajikan realisasi pembangunan infrastruktur di Kabupaten Bulukumba dalam kurun waktu 2021–2025, mencakup pendidikan, jalan, jembatan, irigasi, penyediaan air minum, pengelolaan air limbah, drainase, hingga penataan kawasan permukiman.</p>
-    </div>
-  </a>
-  <a href="analisis_infrastruktur/index.html" style="text-decoration: none;">
-    <div class="card">
-      <div class="icon"><img src="images/analisis_infrastruktur.png" oncontextmenu="return false;" style="height: 64px;"></div>
-      <h3>Peta Analisis Kebutuhan Infrastruktur</h3>
-      <p>Peta ini menyajikan hasil analisis kebutuhan infrastruktur berdasarkan kondisi eksisting, tingkat pelayanan, dan perkembangan wilayah. Peta ini membantu mengidentifikasi wilayah prioritas serta mendukung penyusunan program pembangunan yang lebih tepat sasaran.</p>
-    </div>
-  </a>
-  <a href="rencana_infrastruktur/index.html" style="text-decoration: none;">
-    <div class="card">
-      <div class="icon"><img src="images/rencana_infrastruktur.png" oncontextmenu="return false;" style="height: 64px;"></div>
-      <h3>Peta Rencana Pembangunan Infrastruktur</h3>
-      <p>Peta ini menampilkan rencana pembangunan dan pengembangan infrastruktur Kabupaten Bulukumba berdasarkan dokumen perencanaan daerah. Informasi ini menjadi acuan dalam penyelarasan program, penganggaran, dan pelaksanaan pembangunan.</p>
-    </div>
-  </a>
-  <a href="rtrw/index.html" style="text-decoration: none;">
-    <div class="card">
-      <div class="icon"><img src="images/rtrw.png" oncontextmenu="return false;" style="height: 64px;"></div>
-      <h3>Peta Rencana Tata Ruang Wilayah</h3>
-      <p>Peta ini memuat struktur dan pola ruang Kabupaten Bulukumba sesuai dengan Peraturan Daerah (Perda) Kabupaten Bulukumba Nomor 21 Tahun 2012 tentang Rencana Tata Ruang Wilayah Kabupaten Bulukumba Tahun 2012 – 2032. Peta ini menjadi pedoman utama dalam pengendalian pemanfaatan ruang dan perencanaan pembangunan berkelanjutan.</p>
-    </div>
-  </a>
-  </div>
-
-<div class="tematik">
-
-<!-- Kelompok 1 -->
-<div class="tematik-card">
-<h3>Pemerintahan & Pembangunan Manusia</h3>
-
-<a href="jml_pddk/index.html">Peta Jumlah Penduduk</a>
-<a href="kepadatan/index.html">Peta Kepadatan Penduduk</a>
-<a href="sex_ratio/index.html">Peta Rasio Jenis Kelamin</a>
-<a href="layanan_pendidikan/index.html">Peta Sebaran dan Jangkauan Pelayanan Fasilitas Pendidikan</a>
-<a href="layanan_kesehatan/index.html">Peta Sebaran dan Jangkauan Pelayanan Fasilitas Kesehatan</a>
-
-</div>
-
-<!-- Kelompok 2 -->
-<div class="tematik-card">
-<h3>Ekonomi & Sumber Daya Alam</h3>
-
-<a href="fisik_lingkungan/index.html">Peta Fisik dan Lingkungan</a>
-<a href="niaga/index.html">Peta Perdagangan dan Industri</a>
-<a href="wisata/index.html">Peta Objek Wisata</a>
-<a href="lp2b/index.html">Peta Lahan Pertanian Pangan Berkelanjutan</a>
-<a href="perikanan/index.html">Peta Potensi Perikanan</a>
-<a href="hutan_mangrove/index.html">Peta Kawasan Hutan dan Mangrove</a>
-
-</div>
-
-</div>
-</section>
-  </div>
-
-  <footer>
-    <div>
-      <strong>Badan Perencanaan Pembangunan Riset dan Inovasi Daerah (BAPPERIDA)</strong>
-      <div>Jl. Dr. Sutomo No. 1, Gedung Pinisi Lantai 3</div>
-      <small>bapperidablk@gmail.com</small>
-    </div>
-    <div class="contact">
-      <small>© Pemerintah Kabupaten Bulukumba</small>
-      <small style="margin-top:6px;opacity:0.9"><a href="https://docs.google.com/forms/d/e/1FAIpQLSceLUn9Ty8I-riRu2hurtwR0U-zyCvtjbh7OBVV15P_OwTBbA/viewform?usp=dialog" style="color: white; text-decoration: none;">Saran & Masukan</a></small>
-    </div>
-  </footer>
-
-</body>
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="layers/AreaBerisikoSanitasiDrainaseLingkungan_3.js"></script><script src="layers/AreaBerisikoSanitasiPersampahan_4.js"></script><script src="layers/AreaBerisikoSanitasiAirLimbahDomestik_5.js"></script><script src="layers/JangkauanPelayananFasilitasKesehatan_6.js"></script><script src="layers/SebaranFasilitasKesehatan_7.js"></script><script src="layers/JangkauanPelayananFasilitasPendidikan_8.js"></script><script src="layers/SebaranFasilitasPendidikan_9.js"></script><script src="layers/KonstruksiJalan_10.js"></script><script src="layers/TingkatKemantapanJalan_11.js"></script><script src="layers/KondisiJalan_12.js"></script><script src="layers/JalanKabupaten_13.js"></script><script src="layers/JalanProvinsi_14.js"></script><script src="layers/JalanNasional_15.js"></script><script src="layers/JalanKabupaten_16.js"></script><script src="layers/JalanProvinsi_17.js"></script><script src="layers/JalanNasional_18.js"></script><script src="layers/Pulau_19.js"></script><script src="layers/BatasKelurahanDesa_20.js"></script><script src="layers/BatasKecamatan_21.js"></script><script src="layers/BatasKabupaten_22.js"></script>
+        <script src="styles/AreaBerisikoSanitasiDrainaseLingkungan_3_style.js"></script><script src="styles/AreaBerisikoSanitasiPersampahan_4_style.js"></script><script src="styles/AreaBerisikoSanitasiAirLimbahDomestik_5_style.js"></script><script src="styles/JangkauanPelayananFasilitasKesehatan_6_style.js"></script><script src="styles/SebaranFasilitasKesehatan_7_style.js"></script><script src="styles/JangkauanPelayananFasilitasPendidikan_8_style.js"></script><script src="styles/SebaranFasilitasPendidikan_9_style.js"></script><script src="styles/KonstruksiJalan_10_style.js"></script><script src="styles/TingkatKemantapanJalan_11_style.js"></script><script src="styles/KondisiJalan_12_style.js"></script><script src="styles/JalanKabupaten_13_style.js"></script><script src="styles/JalanProvinsi_14_style.js"></script><script src="styles/JalanNasional_15_style.js"></script><script src="styles/JalanKabupaten_16_style.js"></script><script src="styles/JalanProvinsi_17_style.js"></script><script src="styles/JalanNasional_18_style.js"></script><script src="styles/Pulau_19_style.js"></script><script src="styles/BatasKelurahanDesa_20_style.js"></script><script src="styles/BatasKecamatan_21_style.js"></script><script src="styles/BatasKabupaten_22_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>        
+    </body>
 </html>
